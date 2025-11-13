@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.dmark123.examenplats.Pages.AssetDetailScreen
 import com.dmark123.examenplats.Pages.AssetsListScreen
 import com.dmark123.examenplats.ui.viewmodel.AssetDetailViewModel
@@ -19,14 +20,14 @@ fun AppNavigation(
 ) {
     NavHost(
         navController = navController,
-        startDestination = "assets_list",
+        startDestination = AssetsListRoute,
         modifier = modifier
     ) {
-        composable("assets_list") {
+        composable<AssetsListRoute> {
             AssetsListScreen(
                 viewModel = assetsViewModel,
                 onAssetClick = { assetId ->
-                    navController.navigate("asset_detail/$assetId")
+                    navController.navigate(AssetDetailRoute(assetId = assetId))
                 },
                 onOfflineClick = {
                     // Cargar datos localmente (offline)
@@ -35,11 +36,11 @@ fun AppNavigation(
             )
         }
 
-        composable("asset_detail/{assetId}") { backStackEntry ->
-            val assetId = backStackEntry.arguments?.getString("assetId") ?: return@composable
+        composable<AssetDetailRoute> { backStackEntry ->
+            val assetDetailRoute = backStackEntry.toRoute<AssetDetailRoute>()
             AssetDetailScreen(
                 viewModel = assetDetailViewModel,
-                assetId = assetId,
+                assetId = assetDetailRoute.assetId,
                 onBackClick = {
                     navController.popBackStack()
                 }
