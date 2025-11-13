@@ -14,7 +14,7 @@ class CoinCapApiService(private val client: HttpClient) {
     suspend fun getAssets(): List<AssetDto> {
         Log.d("CoinCapApiService", "getAssets called")
         try {
-            val url = "https://api.coincap.io/v2/assets"
+            val url = "assets"
             Log.d("CoinCapApiService", "Making request to: $url")
             val response: AssetListResponse = client.get(url).body()
             Log.d("CoinCapApiService", "getAssets successful, got ${response.data.size} assets")
@@ -28,7 +28,7 @@ class CoinCapApiService(private val client: HttpClient) {
     suspend fun getAssetDetail(id: String): AssetDto {
         Log.d("CoinCapApiService", "getAssetDetail called for id: $id")
         try {
-            val url = "https://api.coincap.io/v2/assets/$id"
+            val url = "assets/$id"
             Log.d("CoinCapApiService", "Making request to: $url")
             val response: AssetDetailResponse = client.get(url).body()
             Log.d("CoinCapApiService", "getAssetDetail successful for id: $id")
