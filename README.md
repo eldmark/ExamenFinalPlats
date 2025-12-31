@@ -1,4 +1,4 @@
-# ExamenFinalPlats
+# Assets Aplication
 
 Kotlin Android app (final exam project) that displays a list of assets and their details. The app uses modern Android components: Jetpack Compose for UI, ViewModel, Room for local storage, and a network layer under `network/` for API access.
 
@@ -54,4 +54,3 @@ Pre-generated Room schema JSON files are in `app/schemas/com.dmark123.examenplat
 - Add a license file if you want this repository to be publicly licensed.
 
 ---
-File created: `README.md` (project root)
